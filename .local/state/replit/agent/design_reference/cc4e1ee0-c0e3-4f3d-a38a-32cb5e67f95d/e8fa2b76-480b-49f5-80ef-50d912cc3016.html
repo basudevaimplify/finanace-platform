@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRT Closure Agent Platform - Financial Automation Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1976D2',
+                        secondary: '#388E3C',
+                        accent: '#F57C00',
+                        error: '#D32F2F',
+                        surface: '#FFFFFF',
+                        background: '#FAFAFA'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-background font-inter">
+    <!-- @COMPONENT: MainLayout -->
+    <div class="min-h-screen flex">
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-surface shadow-lg border-r border-gray-200 fixed h-full">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">QRT Closure</h1>
+                        <p class="text-sm text-gray-500">Agent Platform</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="mt-6">
+                <div class="px-4 space-y-1">
+                    <a href="#" class="bg-primary/10 text-primary group flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <i class="fas fa-tachometer-alt mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 group flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <i class="fas fa-upload mr-3"></i>
+                        Document Upload
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 group flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <i class="fas fa-robot mr-3"></i>
+                        Agent Workflows
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 group flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <i class="fas fa-file-contract mr-3"></i>
+                        Financial Reports
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 group flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <i class="fas fa-balance-scale mr-3"></i>
+                        Compliance
+                    </a>
+                    <a href="#" class="text-gray-700 hover:bg-gray-50 group flex items-center px-3 py-2 text-sm font-medium rounded-md">
+                        <i class="fas fa-history mr-3"></i>
+                        Audit Trail
+                    </a>
+                </div>
+                
+                <div class="mt-8 px-4">
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider">LangGraph Agents</h3>
+                    <div class="mt-2 space-y-1">
+                        <div class="flex items-center px-3 py-2 text-sm">
+                            <div class="w-2 h-2 bg-secondary rounded-full mr-3"></div>
+                            <span class="text-gray-700">ClassifierBot</span>
+                        </div>
+                        <div class="flex items-center px-3 py-2 text-sm">
+                            <div class="w-2 h-2 bg-secondary rounded-full mr-3"></div>
+                            <span class="text-gray-700">JournalBot</span>
+                        </div>
+                        <div class="flex items-center px-3 py-2 text-sm">
+                            <div class="w-2 h-2 bg-accent rounded-full mr-3"></div>
+                            <span class="text-gray-700">GSTValidator</span>
+                        </div>
+                        <div class="flex items-center px-3 py-2 text-sm">
+                            <div class="w-2 h-2 bg-secondary rounded-full mr-3"></div>
+                            <span class="text-gray-700">ConsoAI</span>
+                        </div>
+                        <div class="flex items-center px-3 py-2 text-sm">
+                            <div class="w-2 h-2 bg-secondary rounded-full mr-3"></div>
+                            <span class="text-gray-700">AuditAgent</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 ml-64">
+            <!-- @COMPONENT: TopBar -->
+            <div class="bg-surface shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">QRT Closure Dashboard</h2>
+                        <p class="text-sm text-gray-500">Q3 FY2025 • Last updated: 2 minutes ago</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-play mr-2"></i>
+                            Start QRT Process
+                        </button>
+                        <div class="flex items-center space-x-2">
+                            <!-- Profile picture placeholder -->
+                            <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+                            <span class="text-sm font-medium" data-bind="user.name">Priya Sharma</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TopBar -->
+
+            <!-- @COMPONENT: DashboardContent -->
+            <div class="p-6">
+                <!-- @COMPONENT: StatusCards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Documents Processed</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.documentsProcessed">247</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-file-alt text-primary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <i class="fas fa-arrow-up text-secondary mr-1"></i>
+                            <span class="text-secondary font-medium">12%</span>
+                            <span class="text-gray-500 ml-1">vs last quarter</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Active Agents</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.activeAgents">8</p>
+                            </div>
+                            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-robot text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <div class="w-2 h-2 bg-secondary rounded-full mr-2"></div>
+                            <span class="text-gray-500">All systems operational</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Validation Errors</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.validationErrors">3</p>
+                            </div>
+                            <div class="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-exclamation-triangle text-accent text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <i class="fas fa-arrow-down text-secondary mr-1"></i>
+                            <span class="text-secondary font-medium">67%</span>
+                            <span class="text-gray-500 ml-1">vs last run</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-500">Compliance Score</p>
+                                <p class="text-3xl font-bold text-gray-900" data-bind="stats.complianceScore">94%</p>
+                            </div>
+                            <div class="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <div class="w-2 h-2 bg-secondary rounded-full mr-2"></div>
+                            <span class="text-gray-500">Ind AS compliant</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: StatusCards -->
+
+                <!-- @COMPONENT: MainContentArea -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- @COMPONENT: FileUploadCard -->
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Document Upload</h3>
+                            <button class="text-primary hover:text-primary/80">
+                                <i class="fas fa-cog"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-colors">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                            <p class="text-lg font-medium text-gray-900">Upload Financial Documents</p>
+                            <p class="text-sm text-gray-500 mt-2">Supports Excel, CSV, PDF up to 100MB</p>
+                            <div class="mt-4">
+                                <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary/90 transition-colors">
+                                    Choose Files
+                                </button>
+                                <p class="text-xs text-gray-500 mt-2">Or drag and drop files here</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 space-y-2">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">trial_balance_q3.xlsx</span>
+                                <span class="text-secondary">✓ Processed</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">gst_returns_jan.pdf</span>
+                                <span class="text-accent">⚠ Validating</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">bank_statements.csv</span>
+                                <span class="text-gray-400">⏳ Queued</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: FileUploadCard -->
+
+                    <!-- @COMPONENT: AgentWorkflowCard -->
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">LangGraph Agent Workflow</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                                <span class="text-sm text-gray-500">Running</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">ClassifierBot</p>
+                                    <p class="text-xs text-gray-500">Document classification complete</p>
+                                </div>
+                                <span class="text-xs text-secondary">✓ Done</span>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                                    <i class="fas fa-check text-white text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">DataExtractor</p>
+                                    <p class="text-xs text-gray-500">Tabular data extraction complete</p>
+                                </div>
+                                <span class="text-xs text-secondary">✓ Done</span>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center">
+                                    <i class="fas fa-cog text-white text-xs animate-spin"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">GSTValidator</p>
+                                    <p class="text-xs text-gray-500">Validating GST compliance...</p>
+                                </div>
+                                <span class="text-xs text-accent">⚠ Processing</span>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clock text-gray-600 text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-500">JournalBot</p>
+                                    <p class="text-xs text-gray-500">Waiting for GST validation</p>
+                                </div>
+                                <span class="text-xs text-gray-400">⏳ Queued</span>
+                            </div>
+
+                            <div class="flex items-center space-x-4">
+                                <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-clock text-gray-600 text-xs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-500">ConsoAI</p>
+                                    <p class="text-xs text-gray-500">Financial statement generation</p>
+                                </div>
+                                <span class="text-xs text-gray-400">⏳ Queued</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: AgentWorkflowCard -->
+                </div>
+                <!-- @END_COMPONENT: MainContentArea -->
+
+                <!-- @COMPONENT: FinancialReportsSection -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Trial Balance</h3>
+                            <span class="text-xs bg-secondary/10 text-secondary px-2 py-1 rounded">Updated</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Total Debits</span>
+                                <span class="text-sm font-semibold">₹45,67,890</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Total Credits</span>
+                                <span class="text-sm font-semibold">₹45,67,890</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-2">
+                                <span class="text-sm font-medium text-gray-900">Balance</span>
+                                <span class="text-sm font-semibold text-secondary">₹0</span>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 bg-primary text-white py-2 rounded-md hover:bg-primary/90 transition-colors">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Report
+                        </button>
+                    </div>
+
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">P&L Statement</h3>
+                            <span class="text-xs bg-accent/10 text-accent px-2 py-1 rounded">Processing</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Revenue</span>
+                                <span class="text-sm font-semibold">₹12,34,567</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Expenses</span>
+                                <span class="text-sm font-semibold">₹8,45,123</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-2">
+                                <span class="text-sm font-medium text-gray-900">Net Profit</span>
+                                <span class="text-sm font-semibold text-secondary">₹3,89,444</span>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 bg-gray-300 text-gray-500 py-2 rounded-md cursor-not-allowed">
+                            <i class="fas fa-clock mr-2"></i>
+                            Generating...
+                        </button>
+                    </div>
+
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Balance Sheet</h3>
+                            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">Queued</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Total Assets</span>
+                                <span class="text-sm font-semibold">₹56,78,901</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-600">Total Liabilities</span>
+                                <span class="text-sm font-semibold">₹34,56,789</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-2">
+                                <span class="text-sm font-medium text-gray-900">Equity</span>
+                                <span class="text-sm font-semibold text-secondary">₹22,22,112</span>
+                            </div>
+                        </div>
+                        <button class="w-full mt-4 bg-gray-300 text-gray-500 py-2 rounded-md cursor-not-allowed">
+                            <i class="fas fa-clock mr-2"></i>
+                            Pending
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: FinancialReportsSection -->
+
+                <!-- @COMPONENT: ComplianceAndAuditSection -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- @COMPONENT: ComplianceCard -->
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Compliance Dashboard</h3>
+                            <span class="text-xs bg-secondary/10 text-secondary px-2 py-1 rounded">Ind AS 2025</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-secondary rounded-full"></div>
+                                    <span class="text-sm text-gray-900">GST Returns Filing</span>
+                                </div>
+                                <span class="text-xs text-secondary">✓ Compliant</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-secondary rounded-full"></div>
+                                    <span class="text-sm text-gray-900">TDS Compliance</span>
+                                </div>
+                                <span class="text-xs text-secondary">✓ Compliant</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-accent rounded-full"></div>
+                                    <span class="text-sm text-gray-900">Companies Act 2013</span>
+                                </div>
+                                <span class="text-xs text-accent">⚠ Review Required</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-4 h-4 bg-secondary rounded-full"></div>
+                                    <span class="text-sm text-gray-900">Schedule III Format</span>
+                                </div>
+                                <span class="text-xs text-secondary">✓ Compliant</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-900">Overall Compliance</span>
+                                <span class="text-lg font-bold text-secondary">94%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                                <div class="bg-secondary h-2 rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: ComplianceCard -->
+
+                    <!-- @COMPONENT: AuditTrailCard -->
+                    <div class="bg-surface rounded-lg shadow-sm border border-gray-200 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Recent Audit Trail</h3>
+                            <button class="text-primary hover:text-primary/80 text-sm">
+                                View All
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">GSTValidator Agent</p>
+                                    <p class="text-xs text-gray-500">Validated GST-2A reconciliation</p>
+                                    <p class="text-xs text-gray-400">2 minutes ago • Job ID: QRT-2025-001</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">JournalBot</p>
+                                    <p class="text-xs text-gray-500">Generated 156 journal entries</p>
+                                    <p class="text-xs text-gray-400">15 minutes ago • Job ID: QRT-2025-002</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-accent rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">User Action</p>
+                                    <p class="text-xs text-gray-500">Priya Sharma uploaded trial_balance_q3.xlsx</p>
+                                    <p class="text-xs text-gray-400">1 hour ago • File ID: TB-Q3-2025</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-gray-900">ConsoAI</p>
+                                    <p class="text-xs text-gray-500">Completed financial consolidation</p>
+                                    <p class="text-xs text-gray-400">3 hours ago • Job ID: QRT-2025-003</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">Total Actions Today</span>
+                                <span class="font-semibold text-gray-900">47</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: AuditTrailCard -->
+                </div>
+                <!-- @END_COMPONENT: ComplianceAndAuditSection -->
+            </div>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: MainLayout -->
+
+    <script>
+        // TODO: Implement real-time updates for agent workflow status
+        // TODO: Add WebSocket connection for live status updates
+        // TODO: Implement file upload functionality with progress tracking
+        // TODO: Add form validation and error handling
+        // TODO: Implement API calls for data fetching and updates
+        // TODO: Add state management for complex interactions
+        
+        (function() {
+            // Simple mock functionality for demo purposes
+            const statusCards = document.querySelectorAll('[data-bind]');
+            
+            // Mock data updates (in real app, this would come from WebSocket/API)
+            function updateMockData() {
+                // This would be replaced with real data binding in production
+                console.log('Mock data update cycle');
+            }
+            
+            // Initialize mock polling
+            setInterval(updateMockData, 5000);
+            
+            // Handle file upload area interactions
+            const uploadArea = document.querySelector('.border-dashed');
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('border-primary', 'bg-primary/5');
+                });
+                
+                uploadArea.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('border-primary', 'bg-primary/5');
+                });
+                
+                uploadArea.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('border-primary', 'bg-primary/5');
+                    // TODO: Handle file upload
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
